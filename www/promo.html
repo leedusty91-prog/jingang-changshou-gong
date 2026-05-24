@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>炁 • 金刚长寿功跟练助手 - 推广视频秀</title>
+  
+  <!-- Noto Serif SC for Calligraphy typography, Outfit for numbers, and Ma Shan Zheng for splash titles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Outfit:wght@600&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Reset & Theme variables */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    :root {
+      --color-bg: #f8f6f0; /* Ancient warm paper white */
+      --color-slate: #2c3535;
+      --color-ink: #1a1e21;
+      --color-gold: #cfa15a;
+      --color-red: #d62828;
+      --color-blue: #003087;
+      --font-serif: 'Noto Serif SC', serif;
+      --font-calligraphy: 'Ma Shan Zheng', cursive;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    
+    body {
+      background-color: var(--color-bg);
+      background-image: 
+        radial-gradient(rgba(207, 161, 90, 0.15) 1px, transparent 1px),
+        linear-gradient(rgba(26, 30, 33, 0.01) 1px, transparent 1px);
+      background-size: 24px 24px, 48px 48px;
+      color: var(--color-slate);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    /* Global layout */
+    header {
+      padding: 24px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(26, 30, 33, 0.05);
+      z-index: 10;
+    }
+    
+    .logo-area h1 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--color-ink);
+      letter-spacing: 2px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .logo-area h1 span.tag {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--color-ink);
+      padding: 2px 8px;
+      border-radius: 20px;
+      letter-spacing: 0;
+    }
+    
+    .promo-container {
+      display: flex;
+      flex: 1;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 30px 40px;
+      gap: 50px;
+      align-items: center;
+      position: relative;
+    }
+    
+    /* Left column: Script, subtitles and controls */
+    .promo-left {
+      flex: 1.2;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      max-width: 650px;
+    }
+    
+    /* Presentation screen style title cards */
+    .caption-box {
+      background: #ffffff;
+      border: 1px solid rgba(207, 161, 90, 0.2);
+      border-radius: 24px;
+      padding: 40px;
+      min-height: 320px;
+      box-shadow: 0 15px 45px rgba(26, 37, 44, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .caption-box::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 6px;
+      height: 100%;
+      background: var(--color-gold);
+    }
+    
+    .scene-indicator {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--color-gold);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    
+    .caption-title {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--color-ink);
+      line-height: 1.4;
+      margin-bottom: 16px;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .caption-desc {
+      font-size: 17px;
+      color: #555f5f;
+      line-height: 1.7;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+    }
+    
+    .caption-desc strong {
+      color: var(--color-ink);
+    }
+    
+    /* Animation classes */
+    .caption-active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Control panel for user interaction */
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(26, 30, 33, 0.05);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    
+    .btn-main {
+      background: var(--color-ink);
+      color: #ffffff;
+      border: none;
+      border-radius: 30px;
+      padding: 16px 36px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: 0 8px 24px rgba(26, 30, 33, 0.25);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      width: 100%;
+    }
+    
+    .btn-main:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(26, 30, 33, 0.35);
+      background: #2b3035;
+    }
+    
+    .btn-main:active {
+      transform: translateY(1px);
+    }
+    
+    .secondary-controls {
+      display: flex;
+      gap: 12px;
+    }
+    
+    .btn-sec {
+      flex: 1;
+      background: #ffffff;
+      border: 1px solid rgba(26, 30, 33, 0.1);
+      color: var(--color-slate);
+      border-radius: 20px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    
+    .btn-sec:hover {
+      background: #fcfbf8;
+      border-color: rgba(207, 161, 90, 0.5);
+      color: var(--color-ink);
+    }
+    
+    .btn-active {
+      background: rgba(207, 161, 90, 0.1);
+      border-color: var(--color-gold);
+      color: var(--color-gold);
+    }
+    
+    /* Progress Bar */
+    .timeline-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      color: #889090;
+      font-weight: 600;
+    }
+    
+    .timeline-bar-bg {
+      flex: 1;
+      height: 6px;
+      background: rgba(26, 30, 33, 0.08);
+      border-radius: 3px;
+      position: relative;
+      cursor: pointer;
+    }
+    
+    .timeline-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--color-ink);
+      border-radius: 3px;
+      position: absolute;
+      left: 0;
+      top: 0;
+      transition: width 0.1s linear;
+    }
+    
+    /* Step markers in timeline */
+    .step-marker {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(26, 30, 33, 0.2);
+      position: absolute;
+      top: -2px;
+      transform: translateX(-50%);
+      transition: background 0.3s;
+    }
+    
+    .step-marker.passed {
+      background: var(--color-gold);
+    }
+    
+    /* Right column: The interactive Smartphone simulator */
+    .promo-right {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1200px;
+    }
+    
+    /* Device Container */
+    .phone-container {
+      position: relative;
+      transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transform-style: preserve-3d;
+      width: 320px;
+      height: 660px;
+    }
+    
+    /* Rotating state for landscape */
+    .phone-landscape {
+      transform: rotate(-90deg) scale(1.15);
+    }
+    
+    /* Physical Phone Body mockup */
+    .phone-body {
+      width: 100%;
+      height: 100%;
+      background: #0f1315;
+      border-radius: 44px;
+      padding: 12px;
+      box-shadow: 
+        0 25px 60px rgba(0, 0, 0, 0.35),
+        0 0 0 1px rgba(255, 255, 255, 0.1),
+        inset 0 4px 6px rgba(255, 255, 255, 0.15),
+        inset 0 -4px 6px rgba(0, 0, 0, 0.8);
+      position: relative;
+      border: 3px solid #3a4145;
+    }
+    
+    /* Speaker & camera dynamic island notch */
+    .phone-island {
+      width: 100px;
+      height: 25px;
+      background: #0f1315;
+      position: absolute;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 12px;
+      z-index: 100;
+      box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 12px;
+    }
+    
+    .phone-camera {
+      width: 8px;
+      height: 8px;
+      background: #1f282e;
+      border-radius: 50%;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9);
+    }
+    
+    /* Screen */
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      background: #f7f6f2; /* Matches app background */
+      border-radius: 34px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(0, 0, 0, 0.8);
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.2);
+      transition: background-color 0.8s ease;
+    }
+    
+    /* Simulated Mobile App Content wrapper */
+    .sim-app-container {
+      width: 100%;
+      height: 100%;
+      padding: 35px 16px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    
+    /* Simulated App Home State */
+    .sim-header {
+      text-align: center;
+      margin-bottom: 12px;
+      padding-top: 5px;
+    }
+    
+    .sim-header h3 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: #1a252c;
+      letter-spacing: 1.5px;
+      font-weight: 900;
+    }
+    
+    .sim-header p {
+      font-size: 10px;
+      color: #6a7575;
+      margin-top: 3px;
+      font-weight: 500;
+    }
+    
+    .sim-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      flex: 1;
+    }
+    
+    .sim-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 4px 15px rgba(26, 37, 44, 0.03);
+      position: relative;
+      transition: all 0.5s ease;
+    }
+    
+    .sim-card-red {
+      border: 2px solid rgba(229, 45, 39, 0.08);
+      background: linear-gradient(180deg, #ffffff 0%, #fffdfc 100%);
+    }
+    
+    .sim-card-blue {
+      border: 2px solid rgba(67, 100, 247, 0.08);
+      background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+    }
+    
+    .sim-card h4 {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 800;
+      text-align: center;
+    }
+    
+    .sim-card-red h4 { color: #d62828; }
+    .sim-card-blue h4 { color: #003087; }
+    
+    .sim-video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      background: #111;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+    
+    /* Mocked Video content inside */
+    .sim-video-bg {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, #111, #222);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    
+    .sim-video-bg::after {
+      content: '跟练视频内置';
+      font-family: var(--font-serif);
+      color: rgba(255,255,255,0.4);
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+    
+    .sim-video-player {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+    
+    .sim-video-playing .sim-video-player {
+      opacity: 1;
+    }
+    
+    /* Sim Play Button - 90px Giant Frosted Glass */
+    .sim-play-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      margin: 4px auto 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: all 0.3s;
+      position: relative;
+      cursor: pointer;
+    }
+    
+    .sim-btn-red {
+      background: rgba(214, 40, 40, 0.08);
+      color: #d62828;
+      border: 1.5px solid rgba(214, 40, 40, 0.25);
+    }
+    
+    .sim-btn-blue {
+      background: rgba(0, 82, 212, 0.08);
+      color: #003087;
+      border: 1.5px solid rgba(0, 82, 212, 0.25);
+    }
+    
+    .sim-play-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+    
+    .sim-play-btn .sim-pause-icon {
+      display: none;
+    }
+    
+    .sim-playing-state .sim-play-icon {
+      display: none;
+    }
+    
+    .sim-playing-state .sim-pause-icon {
+      display: block;
+    }
+    
+    /* Giant pulsing highlight animation during step 3 */
+    .giant-highlight {
+      position: relative;
+    }
+    
+    .giant-highlight::before {
+      content: '';
+      position: absolute;
+      top: -15px;
+      left: -15px;
+      right: -15px;
+      bottom: -15px;
+      border-radius: 50%;
+      border: 3px dashed var(--color-gold);
+      animation: spin-highlight 8s linear infinite, pulse-highlight 2s ease-in-out infinite;
+      z-index: 5;
+      pointer-events: none;
+    }
+    
+    @keyframes spin-highlight {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    @keyframes pulse-highlight {
+      0%, 100% { transform: scale(1); opacity: 0.3; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+    
+    .sim-footer {
+      text-align: center;
+      margin-top: 15px;
+      padding-bottom: 5px;
+    }
+    
+    .sim-footer p {
+      color: #7c8888;
+      font-size: 9px;
+      font-weight: 500;
+    }
+    
+    /* Simulated FULLSCREEN Video State for Landscape */
+    .sim-fullscreen-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+    }
+    
+    .sim-fullscreen-active .sim-fullscreen-overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    
+    .sim-fs-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: rotate(90deg); /* Adjust screen content since physically phone rotates */
+      width: 660px; /* Swap dimensions to map landscape on rotated canvas */
+      height: 320px;
+      position: absolute;
+    }
+    
+    /* HUD controls overlay on fullscreen simulated video */
+    .sim-fs-hud {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 25px;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-sans);
+      color: rgba(255,255,255,0.8);
+      font-size: 11px;
+      transform: rotate(90deg);
+      width: 580px;
+      pointer-events: none;
+    }
+    
+    .sim-fs-hud-title {
+      font-family: var(--font-serif);
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+    
+    .sim-fs-hud-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .sim-fs-status-dot {
+      width: 6px;
+      height: 6px;
+      background: #2ec4b6;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #2ec4b6;
+      animation: blink 1.5s infinite;
+    }
+    
+    @keyframes blink {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+    
+    /* SCENE 1: Simulated Chaotic Cluttered Interface */
+    .sim-chaos-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #f1f2f6;
+      padding: 40px 15px 15px 15px;
+      display: flex;
+      flex-direction: column;
+      z-index: 50;
+      opacity: 1;
+      transition: opacity 0.8s ease;
+    }
+    
+    .chaos-header {
+      font-size: 12px;
+      font-weight: bold;
+      color: #333;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #ddd;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+    
+    .chaos-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    
+    .chaos-item {
+      background: #fff;
+      border-radius: 8px;
+      padding: 10px;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      position: relative;
+    }
+    
+    .chaos-title-bar {
+      height: 8px;
+      width: 60%;
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    
+    .chaos-desc-bar {
+      height: 5px;
+      width: 90%;
+      background: #e2e8f0;
+      border-radius: 4px;
+    }
+    
+    /* Simulated intrusive popup ad */
+    .chaos-popup-ad {
+      position: absolute;
+      top: 15%;
+      left: 8%;
+      right: 8%;
+      height: 48%;
+      background: #fff;
+      border: 3px solid #ff4d4f;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      z-index: 60;
+      animation: pop-up 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .chaos-popup-ad h5 {
+      color: #ff4d4f;
+      font-size: 16px;
+      font-weight: 900;
+    }
+    
+    .chaos-popup-ad p {
+      font-size: 11px;
+      color: #666;
+    }
+    
+    .chaos-popup-btn {
+      background: #ff4d4f;
+      color: white;
+      font-size: 10px;
+      font-weight: bold;
+      border: none;
+      padding: 6px 16px;
+      border-radius: 20px;
+      width: 80%;
+    }
+    
+    .chaos-close-btn {
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #999;
+    }
+    
+    /* Simulated tiny screen-shake feedback when user gets annoyed */
+    .shake-animation {
+      animation: screen-shake 0.5s ease-in-out infinite;
+    }
+    
+    @keyframes screen-shake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      20% { transform: translate(-2px, 3px) rotate(-1deg); }
+      40% { transform: translate(3px, -1px) rotate(1deg); }
+      60% { transform: translate(-3px, -2px) rotate(0deg); }
+      80% { transform: translate(2px, 2px) rotate(1deg); }
+    }
+    
+    @keyframes pop-up {
+      0% { transform: scale(0.3); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    /* SCENE 5: Simulated Offline Check */
+    .sim-offline-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: rgba(26, 30, 33, 0.85);
+      backdrop-filter: blur(5px);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 10px;
+      color: #2ec4b6;
+      border: 1px solid rgba(46, 196, 182, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: all 0.5s;
+      z-index: 150;
+    }
+    
+    .sim-offline-active .sim-offline-badge {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Ending Screen */
+    .sim-ending-screen {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #f7f6f2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 180;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s;
+      padding: 30px;
+      text-align: center;
+    }
+    
+    .sim-ending-active .sim-ending-screen {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    
+    .sim-ending-screen h4 {
+      font-family: var(--font-calligraphy);
+      font-size: 34px;
+      color: var(--color-ink);
+      margin-bottom: 8px;
+    }
+    
+    .sim-ending-screen h5 {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--color-gold);
+      margin-bottom: 20px;
+    }
+    
+    /* High tech paper scroll decorative card */
+    .ending-features-card {
+      background: #fff;
+      border: 1px solid rgba(207, 161, 90, 0.25);
+      border-radius: 12px;
+      padding: 15px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+      width: 100%;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+      margin-bottom: 20px;
+    }
+    
+    .ending-features-card div {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--color-slate);
+    }
+    
+    .ending-features-card div strong {
+      color: var(--color-ink);
+    }
+    
+    .ending-features-card svg {
+      width: 12px;
+      height: 12px;
+      fill: var(--color-gold);
+    }
+    
+    .download-tip {
+      font-size: 11px;
+      color: #889090;
+      font-weight: 600;
+    }
+    
+    /* Zen Decorative Flowers and Clouds in background */
+    .zen-cloud {
+      position: absolute;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 1;
+    }
+    
+    .cloud-1 {
+      top: 10%;
+      left: 5%;
+      width: 250px;
+    }
+    
+    .cloud-2 {
+      bottom: 10%;
+      right: 5%;
+      width: 320px;
+    }
+    
+    /* Footer styles */
+    footer.page-footer {
+      padding: 20px 40px;
+      text-align: center;
+      border-top: 1px solid rgba(26, 30, 33, 0.05);
+      font-size: 13px;
+      color: #889090;
+      margin-top: auto;
+    }
+    
+    /* Audio indicator element */
+    .audio-indicator {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--color-gold);
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    
+    .audio-wave {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+      width: 16px;
+    }
+    
+    .audio-bar {
+      width: 2px;
+      background: var(--color-gold);
+      height: 100%;
+      border-radius: 1px;
+      transform-origin: bottom;
+    }
+    
+    .audio-bar-anim-1 { animation: sound-wave 0.8s ease-in-out infinite alternate; }
+    .audio-bar-anim-2 { animation: sound-wave 0.5s ease-in-out infinite alternate 0.2s; }
+    .audio-bar-anim-3 { animation: sound-wave 0.7s ease-in-out infinite alternate 0.4s; }
+    .audio-bar-anim-4 { animation: sound-wave 0.6s ease-in-out infinite alternate 0.1s; }
+    
+    @keyframes sound-wave {
+      0% { transform: scaleY(0.2); }
+      100% { transform: scaleY(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background decorative clouds -->
+  <svg class="zen-cloud cloud-1" viewBox="0 0 200 100" fill="currentColor">
+    <path d="M 30,60 C 20,60 10,50 10,40 C 10,30 20,20 35,20 C 40,10 60,5 75,15 C 85,5 110,5 120,20 C 135,15 155,20 160,35 C 175,35 185,45 185,55 C 185,65 175,75 160,75 C 150,85 130,90 120,80 C 100,90 70,90 55,80 C 45,90 35,80 30,60 Z" />
+  </svg>
+  <svg class="zen-cloud cloud-2" viewBox="0 0 200 100" fill="currentColor">
+    <path d="M 30,60 C 20,60 10,50 10,40 C 10,30 20,20 35,20 C 40,10 60,5 75,15 C 85,5 110,5 120,20 C 135,15 155,20 160,35 C 175,35 185,45 185,55 C 185,65 175,75 160,75 C 150,85 130,90 120,80 C 100,90 70,90 55,80 C 45,90 35,80 30,60 Z" />
+  </svg>
+
+  <header>
+    <div class="logo-area">
+      <h1>炁 • 金刚长寿功跟练助手 <span class="tag">推广视频秀 (Promo Simulator)</span></h1>
+    </div>
+    <div class="header-action">
+      <a href="index.html" class="btn-sec" style="text-decoration: none; border-radius: 30px; padding: 8px 20px;">
+        <svg style="width: 14px; height: 14px; fill: currentColor;" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        返回 App 首页
+      </a>
+    </div>
+  </header>
+
+  <div class="promo-container">
+    
+    <!-- Left Column: Storyboard, subtitles and controller -->
+    <div class="promo-left">
+      
+      <!-- Subtitle display screen -->
+      <div class="caption-box" id="captionBox">
+        <div class="scene-indicator" id="sceneIndicator">场景加载中...</div>
+        <h2 class="caption-title" id="captionTitle">准备开启精彩演示</h2>
+        <p class="caption-desc" id="captionDesc">点击下方“播放”按钮，将自动为您演示这款专为长辈打造的健康管理应用的独特魅力。</p>
+      </div>
+      
+      <!-- Control Panel -->
+      <div class="controls-panel">
+        
+        <button class="btn-main" id="btnPlayShow">
+          <svg style="width: 20px; height: 20px; fill: currentColor;" viewBox="0 0 24 24" id="playShowIcon"><path d="M8 5v14l11-7z"/></svg>
+          <span id="playShowText">开始自动演示秀 (含智能配音)</span>
+        </button>
+        
+        <div class="secondary-controls">
+          <button class="btn-sec btn-active" id="btnVoiceToggle">
+            <svg style="width: 16px; height: 16px; fill: currentColor;" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+            <span id="voiceStatus">智能AI配音：开启</span>
+          </button>
+          <button class="btn-sec" id="btnRestartShow">
+            <svg style="width: 16px; height: 16px; fill: currentColor;" viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+            重置
+          </button>
+        </div>
+        
+        <!-- Timeline Progress Bar -->
+        <div class="timeline-container">
+          <span id="currentTime">00:00</span>
+          <div class="timeline-bar-bg" id="timelineBg">
+            <div class="timeline-bar-fill" id="timelineFill"></div>
+            <!-- Dynamic markers -->
+            <div class="step-marker" style="left: 0%;" title="痛点引入" id="marker-0"></div>
+            <div class="step-marker" style="left: 20%;" title="产品登场" id="marker-1"></div>
+            <div class="step-marker" style="left: 45%;" title="极简交互" id="marker-2"></div>
+            <div class="step-marker" style="left: 68%;" title="重力感应" id="marker-3"></div>
+            <div class="step-marker" style="left: 88%;" title="离线纯净" id="marker-4"></div>
+          </div>
+          <span id="totalTime">00:42</span>
+        </div>
+        
+        <!-- Sound Wave Indicator when voice is active -->
+        <div class="audio-indicator" id="audioIndicator" style="display: none;">
+          <div class="audio-wave">
+            <div class="audio-bar audio-bar-anim-1"></div>
+            <div class="audio-bar audio-bar-anim-2"></div>
+            <div class="audio-bar audio-bar-anim-3"></div>
+            <div class="audio-bar audio-bar-anim-4"></div>
+          </div>
+          <span>AI 禅意原声配音进行中...</span>
+        </div>
+        
+      </div>
+      
+    </div>
+    
+    <!-- Right Column: Interactive smartphone mockup -->
+    <div class="promo-right">
+      <div class="phone-container" id="phoneContainer">
+        <div class="phone-body">
+          <div class="phone-island">
+            <div class="phone-camera"></div>
+          </div>
+          
+          <div class="phone-screen" id="phoneScreen">
+            
+            <!-- SCENE 1: Simulated Cluttered Ad-ridden App -->
+            <div class="sim-chaos-container" id="simChaos">
+              <div class="chaos-header">
+                <span>✕ 某某视频播放器</span>
+                <span style="color: #ff4d4f; font-size: 10px;">广告 5s 可跳过</span>
+              </div>
+              
+              <div class="chaos-list">
+                <div class="chaos-item">
+                  <div class="chaos-title-bar"></div>
+                  <div class="chaos-desc-bar"></div>
+                  <span style="position: absolute; right: 10px; top: 10px; color: #fff; background: #faad14; padding: 2px 6px; font-size: 8px; border-radius: 4px;">立即下载</span>
+                </div>
+                
+                <div class="chaos-item" style="height: 100px; background: #ffeef0; border-color: #ffa39e;">
+                  <span style="color: #ff4d4f; font-size: 11px; font-weight: bold;">[推荐] 9块9包邮养生秘籍</span>
+                  <div class="chaos-desc-bar" style="width: 70%;"></div>
+                  <div class="chaos-desc-bar" style="width: 50%;"></div>
+                  <button class="chaos-popup-btn" style="margin-top: 10px; background: #ff4d4f;">点击查看</button>
+                </div>
+                
+                <div class="chaos-item">
+                  <div class="chaos-title-bar" style="width: 40%"></div>
+                  <div class="chaos-desc-bar"></div>
+                </div>
+              </div>
+              
+              <!-- Intrusive popup -->
+              <div class="chaos-popup-ad" id="chaosPopup">
+                <span class="chaos-close-btn">✕</span>
+                <h5>充值 VIP 免广告</h5>
+                <p>长辈一不小心点错<br>就会误下载未知软件！</p>
+                <button class="chaos-popup-btn">￥19.9 立即开通</button>
+              </div>
+            </div>
+            
+            <!-- SCENE 2-5: Our elegant App interface -->
+            <div class="sim-app-container" id="simApp">
+              
+              <div class="sim-offline-badge" id="simOfflineBadge">
+                <svg style="width: 12px; height: 12px; fill: currentColor;" viewBox="0 0 24 24"><path d="M23.64 5.64C23.07 5.11 20.25 3 12 3S.93 5.11.36 5.64c-.43.4-.38 1.07.11 1.4L11.3 19.48c.39.45 1.03.45 1.42 0L23.17 7.03c.49-.33.54-1 .11-1.39zM12 16.92L3.18 7.37C4.69 6.47 7.74 5 12 5s7.31 1.47 8.82 2.37L12 16.92z"/></svg>
+                <span>无网络 • 离线纯净跟练</span>
+              </div>
+              
+              <header class="sim-header">
+                <h3>金刚长寿功跟练</h3>
+                <p>点击下方彩色大按钮直接播放</p>
+              </header>
+              
+              <div class="sim-cards">
+                <!-- Red card -->
+                <section class="sim-card sim-card-red" id="simCardRed">
+                  <h4>八部金刚功</h4>
+                  <div class="sim-video" id="simVideoRed">
+                    <div class="sim-video-bg">
+                      <!-- Canvas or video placeholder -->
+                      <video class="sim-video-player" id="vajraVideoPlayer" src="八部金刚功_初学者五遍镜像版.mp4" loop muted playsinline></video>
+                    </div>
+                  </div>
+                  <button class="sim-play-btn sim-btn-red" id="simPlayRedBtn">
+                    <svg class="sim-play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    <svg class="sim-pause-icon" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                  </button>
+                </section>
+                
+                <!-- Blue card -->
+                <section class="sim-card sim-card-blue" id="simCardBlue">
+                  <h4>八部长寿功</h4>
+                  <div class="sim-video" id="simVideoBlue">
+                    <div class="sim-video-bg">
+                      <video class="sim-video-player" id="longevityVideoPlayer" src="八部长寿功_跟练版.mp4" loop muted playsinline></video>
+                    </div>
+                  </div>
+                  <button class="sim-play-btn sim-btn-blue">
+                    <svg class="sim-play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    <svg class="sim-pause-icon" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                  </button>
+                </section>
+              </div>
+              
+              <footer class="sim-footer">
+                <p>张至顺道长亲传 • 强身健体 延年益寿</p>
+              </footer>
+              
+            </div>
+            
+            <!-- Fullscreen Landscape overlay -->
+            <div class="sim-fullscreen-overlay" id="simFullscreenOverlay">
+              <video class="sim-fs-video" id="simFsVideo" src="八部金刚功_初学者五遍镜像版.mp4" loop muted playsinline></video>
+              <div class="sim-fs-hud">
+                <span class="sim-fs-hud-title">第一部 • 双手托天理三焦</span>
+                <div class="sim-fs-hud-right">
+                  <div class="sim-fs-status-dot"></div>
+                  <span>横屏全屏无黑边播放中</span>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Ending Screen inside phone for CTA -->
+            <div class="sim-ending-screen" id="simEndingScreen">
+              <h4>炁</h4>
+              <h5>金刚长寿功跟练助手</h5>
+              <div class="ending-features-card">
+                <div>
+                  <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span><strong>零广告弹窗</strong>，防误点误触</span>
+                </div>
+                <div>
+                  <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span><strong>90px大按钮</strong>，一键无忧操作</span>
+                </div>
+                <div>
+                  <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span><strong>自动感应横屏</strong>，屏幕防息屏</span>
+                </div>
+                <div>
+                  <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span><strong>内置超清去水印视频</strong></span>
+                </div>
+                <div style="color: var(--color-gold); margin-top: 5px; font-weight: bold;">
+                  <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                  <span>送给父母长辈最好的关怀</span>
+                </div>
+              </div>
+              <p class="download-tip">长按识别/扫描二维码<br>立即为长辈安装</p>
+              
+              <!-- Simulated QR Code -->
+              <div style="margin-top: 15px; width: 80px; height: 80px; padding: 5px; border: 1px solid #ddd; background: #fff;">
+                <svg viewBox="0 0 100 100" style="width: 100%; height: 100%;">
+                  <!-- Beautiful QR mock -->
+                  <rect x="0" y="0" width="25" height="25" fill="#1a1e21"/>
+                  <rect x="5" y="5" width="15" height="15" fill="#fff"/>
+                  <rect x="75" y="0" width="25" height="25" fill="#1a1e21"/>
+                  <rect x="80" y="5" width="15" height="15" fill="#fff"/>
+                  <rect x="0" y="75" width="25" height="25" fill="#1a1e21"/>
+                  <rect x="5" y="80" width="15" height="15" fill="#fff"/>
+                  <rect x="35" y="35" width="30" height="30" fill="#1a1e21"/>
+                  <rect x="40" y="40" width="20" height="20" fill="#fff"/>
+                  <rect x="45" y="45" width="10" height="10" fill="var(--color-gold)"/>
+                  <rect x="5" y="35" width="10" height="10" fill="#1a1e21"/>
+                  <rect x="75" y="45" width="15" height="10" fill="#1a1e21"/>
+                  <rect x="45" y="75" width="20" height="15" fill="#1a1e21"/>
+                  <rect x="85" y="85" width="15" height="15" fill="#1a1e21"/>
+                </svg>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+
+  <footer class="page-footer">
+    <p>炁 • 金刚长寿功跟练助手 — 专属原创营销企划。使用屏幕录制工具（如 OBS / Mac 自带录屏）录制右侧屏幕动画，即可获得高级推广视频。</p>
+  </footer>
+
+  <script>
+    // --- Promotional Presentation / Video Script Configuration ---
+    const scriptTimeline = [
+      {
+        time: 0,
+        scene: "场景一 • 痛点引入",
+        title: "长辈想练功，却总是被层层阻碍？",
+        desc: "如今的手机App，<strong>弹窗满天飞，广告关不掉</strong>。字体比蚂蚁还小，按钮设计极度复杂。长辈在公园想安心练个功，却动辄点错下载一堆垃圾软件，甚至被误导充值，让长辈备受折磨……",
+        setup: () => {
+          document.getElementById('simChaos').style.opacity = '1';
+          document.getElementById('simChaos').classList.add('shake-animation');
+          document.getElementById('chaosPopup').style.display = 'flex';
+          document.getElementById('simApp').style.opacity = '0';
+          document.getElementById('phoneContainer').classList.remove('phone-landscape');
+          document.getElementById('simFullscreenOverlay').classList.remove('sim-fullscreen-active');
+          document.getElementById('simApp').classList.remove('sim-offline-active');
+          document.getElementById('phoneScreen').classList.remove('sim-ending-active');
+          
+          stopAllVideos();
+        },
+        voice: "长辈想在手机上跟着练金刚功，却总是被层层阻碍。如今的播放器软件，弹窗满天飞，广告根本关不掉。字体小如蚂蚁，按钮复杂难懂。长辈在公园想安心练功，稍不注意就会误触下载垃圾软件，甚至被误导充值，让人备受折磨。"
+      },
+      {
+        time: 10,
+        scene: "场景二 • 纯净登场",
+        title: "炁 • 金刚长寿功，专为长辈而来！",
+        desc: "为了给长辈一片清静的习练净土，我们打造了这款<strong>纯净无广告、极简禅意</strong>的跟练助手。打开即是全部，没有任何弹窗、注册或骚扰，呈现温润的国风美学宣纸质感，让长辈回归练功本身。",
+        setup: () => {
+          document.getElementById('simChaos').style.opacity = '0';
+          document.getElementById('simChaos').classList.remove('shake-animation');
+          document.getElementById('simApp').style.opacity = '1';
+          document.getElementById('simCardRed').classList.remove('sim-playing-state');
+          document.getElementById('simCardRed').classList.remove('giant-highlight');
+          document.getElementById('phoneContainer').classList.remove('phone-landscape');
+          document.getElementById('simFullscreenOverlay').classList.remove('sim-fullscreen-active');
+          document.getElementById('simApp').classList.remove('sim-offline-active');
+          document.getElementById('phoneScreen').classList.remove('sim-ending-active');
+          
+          stopAllVideos();
+        },
+        voice: "为了给长辈一片清静的习练净土，我们打造了这款“炁 • 金刚长寿功跟练助手”。没有广告，没有弹窗，免去一切注册与繁琐操作。温润如宣纸的背景，经典的国风红蓝配色，打开就是全部。让长辈静心练功，养生养神。"
+      },
+      {
+        time: 19,
+        scene: "场景三 • 极致交互",
+        title: "90px 巨大播放键，一键无忧开启",
+        desc: "特意为老年人视力与触觉退化而研发的 <strong>90px 巨大磨砂玻璃播放按钮</strong>。没有任何难懂的文字，运动中隔着几米远也能轻松看清、一击即中。开启金刚功自动暂停长寿功，极度贴心。",
+        setup: () => {
+          document.getElementById('simChaos').style.opacity = '0';
+          document.getElementById('simApp').style.opacity = '1';
+          document.getElementById('simCardRed').classList.add('giant-highlight');
+          document.getElementById('simCardRed').classList.add('sim-playing-state');
+          document.getElementById('simCardRed').classList.add('sim-video-playing');
+          document.getElementById('phoneContainer').classList.remove('phone-landscape');
+          document.getElementById('simFullscreenOverlay').classList.remove('sim-fullscreen-active');
+          document.getElementById('simApp').classList.remove('sim-offline-active');
+          document.getElementById('phoneScreen').classList.remove('sim-ending-active');
+          
+          // Play simulated card video
+          const v = document.getElementById('vajraVideoPlayer');
+          if (v) { v.play().catch(()=>{}); }
+        },
+        voice: "为体恤长辈视力与触觉的退化，我们精心设计了九十像素超大圆形播放键。没有复杂的菜单，没有难懂的标识，一按即播，再按即停。上午练红色的金刚功强身，下午练蓝色的长寿功延年，大按钮，让长辈一键即达。"
+      },
+      {
+        time: 29,
+        scene: "场景四 • 智能感应",
+        title: "横屏自动全屏，常亮不熄屏",
+        desc: "长辈只需要把手机轻轻打横，应用便会<strong>自动触发重力感应，进入极致无边黑边的满屏播放状态</strong>！在习练的半小时中，屏幕自动锁屏常亮，再也不用频繁跑去用手戳屏幕防止黑屏，专注呼吸与吐纳。",
+        setup: () => {
+          document.getElementById('simChaos').style.opacity = '0';
+          document.getElementById('simApp').style.opacity = '1';
+          document.getElementById('simCardRed').classList.remove('giant-highlight');
+          document.getElementById('phoneContainer').classList.add('phone-landscape');
+          document.getElementById('simFullscreenOverlay').classList.add('sim-fullscreen-active');
+          document.getElementById('simApp').classList.remove('sim-offline-active');
+          document.getElementById('phoneScreen').classList.remove('sim-ending-active');
+          
+          // Stop card video, start fullscreen video
+          const v = document.getElementById('vajraVideoPlayer');
+          if (v) { v.pause(); }
+          const fsv = document.getElementById('simFsVideo');
+          if (fsv) { fsv.play().catch(()=>{}); }
+        },
+        voice: "智能运动更省心。长辈只需要把手机轻轻放横，应用就会自动感知重力，瞬间切入无缝全屏播放！更有内置屏幕锁定功能，在半小时的练习中保持常亮，防止黑屏打断，让长辈全身心专注于一招一式。"
+      },
+      {
+        time: 38,
+        scene: "场景五 • 离线纯净",
+        title: "去水印内置高清视频，无网在公园也能练",
+        desc: "应用<strong>内置了张至顺道长的去水印超清跟练视频</strong>，不产生任何流量话费，<strong>100% 纯净离线使用</strong>。无论是在没有 Wi-Fi 的公园绿地，还是在晨光熹微的阳台，随时随地，想练就练。",
+        setup: () => {
+          document.getElementById('simChaos').style.opacity = '0';
+          document.getElementById('simApp').style.opacity = '1';
+          document.getElementById('simCardRed').classList.remove('giant-highlight');
+          document.getElementById('phoneContainer').classList.remove('phone-landscape');
+          document.getElementById('simFullscreenOverlay').classList.remove('sim-fullscreen-active');
+          document.getElementById('simApp').classList.add('sim-offline-active');
+          document.getElementById('phoneScreen').classList.remove('sim-ending-active');
+          
+          stopAllVideos();
+        },
+        voice: "我们采用高级无损去水印算法，剔除了所有平台水印，将超清跟练视频内置在应用内部。这意味着，不需要连接网络，不消耗任何手机流量！在清晨的阳台，还是在没有网络的公园绿地，长辈掏出手机，即可开启健康之旅。"
+      },
+      {
+        time: 48,
+        scene: "场景六 • 温暖尾声",
+        title: "送给长辈最温暖的健康礼物",
+        desc: "百善孝为先，送长辈一份健康的日常。离线、极简、无骚扰的「炁 • 金刚长寿功跟练助手」，让中国传统养生之道在掌心绽放。立即长按/扫描二维码下载，守护家人的岁岁年年！",
+        setup: () => {
+          document.getElementById('simChaos').style.opacity = '0';
+          document.getElementById('simApp').style.opacity = '1';
+          document.getElementById('phoneContainer').classList.remove('phone-landscape');
+          document.getElementById('simFullscreenOverlay').classList.remove('sim-fullscreen-active');
+          document.getElementById('simApp').classList.remove('sim-offline-active');
+          document.getElementById('phoneScreen').classList.add('sim-ending-active');
+          
+          stopAllVideos();
+        },
+        voice: "百善孝为先，给长辈最好的关怀。这款“金刚长寿功跟练助手”，就是送给父母日常健康最贴心的礼物。零广告、极简操作、离线可用，让传统功法强身健体。立即扫码下载，守护家人的岁岁年年。"
+      }
+    ];
+    
+    const TOTAL_SHOW_DURATION = 58; // Total 58 seconds
+    
+    // --- State Variables ---
+    let currentStep = 0;
+    let isPlaying = false;
+    let progressTimer = null;
+    let elapsedSeconds = 0;
+    let voiceEnabled = true;
+    let audioCtx = null;
+    
+    // DOM Cache
+    const btnPlayShow = document.getElementById('btnPlayShow');
+    const playShowIcon = document.getElementById('playShowIcon');
+    const playShowText = document.getElementById('playShowText');
+    const btnVoiceToggle = document.getElementById('btnVoiceToggle');
+    const btnRestartShow = document.getElementById('btnRestartShow');
+    const voiceStatus = document.getElementById('voiceStatus');
+    const currentTimeText = document.getElementById('currentTime');
+    const totalTimeText = document.getElementById('totalTime');
+    const timelineFill = document.getElementById('timelineFill');
+    const audioIndicator = document.getElementById('audioIndicator');
+    
+    const captionBox = document.getElementById('captionBox');
+    const sceneIndicator = document.getElementById('sceneIndicator');
+    const captionTitle = document.getElementById('captionTitle');
+    const captionDesc = document.getElementById('captionDesc');
+    
+    // --- Initialize Total Time UI ---
+    totalTimeText.textContent = formatTime(TOTAL_SHOW_DURATION);
+    
+    // --- Video helper helper ---
+    function stopAllVideos() {
+      ['vajraVideoPlayer', 'longevityVideoPlayer', 'simFsVideo'].forEach(id => {
+        const v = document.getElementById(id);
+        if (v) {
+          v.pause();
+          v.currentTime = 0;
+        }
+      });
+    }
+    
+    // --- Web Audio Zen Synthesizer ---
+    // Generates a soft pentatonic scale chime on transition
+    function playTransitionChime() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        
+        // Pentatonic frequencies (Kung, Shang, Chiao, Chih, Yu)
+        const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
+        const randomNote = notes[Math.floor(Math.random() * notes.length)];
+        
+        const osc = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        
+        osc.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        
+        // Triangle wave for smooth, warm bell sound
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(randomNote, audioCtx.currentTime);
+        
+        gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+        gainNode.gain.linearRampToValueAtTime(0.3, audioCtx.currentTime + 0.05);
+        gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.2);
+        
+        osc.start(audioCtx.currentTime);
+        osc.stop(audioCtx.currentTime + 1.3);
+      } catch (err) {
+        console.warn("Audio synthesis error:", err);
+      }
+    }
+    
+    // --- Chinese Voice Narrator (SpeechSynthesis) ---
+    let currentSpeech = null;
+    
+    function speakNarrative(text) {
+      if (!voiceEnabled) return;
+      
+      // Stop current speech
+      window.speechSynthesis.cancel();
+      
+      // Setup Voice
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'zh-CN';
+      utterance.rate = 1.05; // Slightly faster for natural flow
+      utterance.pitch = 0.95; // Slightly deeper, warm voice
+      
+      // Get all Chinese voices and select a warm local one if possible
+      const voices = window.speechSynthesis.getVoices();
+      const zhVoices = voices.filter(v => v.lang.includes('zh') || v.lang.includes('ZH'));
+      if (zhVoices.length > 0) {
+        // Try to select a premium sounding voice like Tingting or Liangliang if available
+        const preferred = zhVoices.find(v => v.name.includes('Tingting') || v.name.includes('Microsoft') || v.name.includes('Google'));
+        utterance.voice = preferred || zhVoices[0];
+      }
+      
+      utterance.onstart = () => {
+        audioIndicator.style.display = 'flex';
+      };
+      
+      utterance.onend = () => {
+        audioIndicator.style.display = 'none';
+      };
+      
+      utterance.onerror = () => {
+        audioIndicator.style.display = 'none';
+      };
+      
+      currentSpeech = utterance;
+      window.speechSynthesis.speak(utterance);
+    }
+    
+    // Force loading of voices
+    window.speechSynthesis.getVoices();
+    if (window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+    
+    // --- Main Scene Controller ---
+    function triggerScene(stepIndex) {
+      if (stepIndex < 0 || stepIndex >= scriptTimeline.length) return;
+      
+      currentStep = stepIndex;
+      const step = scriptTimeline[stepIndex];
+      
+      // Update Left UI Subtitle Card with smooth fade
+      captionTitle.classList.remove('caption-active');
+      captionDesc.classList.remove('caption-active');
+      
+      setTimeout(() => {
+        sceneIndicator.textContent = step.scene;
+        captionTitle.textContent = step.title;
+        captionDesc.innerHTML = step.desc;
+        
+        captionTitle.classList.add('caption-active');
+        captionDesc.classList.add('caption-active');
+      }, 200);
+      
+      // Highlight timeline markers
+      for (let i = 0; i < scriptTimeline.length; i++) {
+        const marker = document.getElementById(`marker-${i}`);
+        if (marker) {
+          if (i <= stepIndex) {
+            marker.classList.add('passed');
+          } else {
+            marker.classList.remove('passed');
+          }
+        }
+      }
+      
+      // Trigger specific scene device animations and overlays
+      step.setup();
+      
+      // Play Zen Chime
+      playTransitionChime();
+      
+      // Speak narrative
+      speakNarrative(step.voice);
+    }
+    
+    // Helper: Format seconds to MM:SS
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = Math.floor(sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+    
+    // Update Timeline Progress
+    function updateProgress() {
+      elapsedSeconds++;
+      if (elapsedSeconds > TOTAL_SHOW_DURATION) {
+        pauseShow();
+        elapsedSeconds = TOTAL_SHOW_DURATION;
+        timelineFill.style.width = `100%`;
+        currentTimeText.textContent = formatTime(elapsedSeconds);
+        return;
+      }
+      
+      currentTimeText.textContent = formatTime(elapsedSeconds);
+      const percentage = (elapsedSeconds / TOTAL_SHOW_DURATION) * 100;
+      timelineFill.style.width = `${percentage}%`;
+      
+      // Check if we reached a new step time
+      const nextStep = currentStep + 1;
+      if (nextStep < scriptTimeline.length && elapsedSeconds >= scriptTimeline[nextStep].time) {
+        triggerScene(nextStep);
+      }
+    }
+    
+    // Play the Show
+    function playShow() {
+      if (isPlaying) return;
+      
+      // Initialize AudioContext if needed
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      
+      isPlaying = true;
+      playShowIcon.innerHTML = `<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>`;
+      playShowText.textContent = "暂停自动演示";
+      
+      // Trigger current or first scene on start
+      if (elapsedSeconds === 0) {
+        triggerScene(0);
+      } else {
+        // Resume voice if active
+        if (currentSpeech && voiceEnabled) {
+          window.speechSynthesis.resume();
+        }
+      }
+      
+      progressTimer = setInterval(updateProgress, 1000);
+    }
+    
+    // Pause the Show
+    function pauseShow() {
+      if (!isPlaying) return;
+      isPlaying = false;
+      playShowIcon.innerHTML = `<path d="M8 5v14l11-7z"/>`;
+      playShowText.textContent = "恢复自动演示";
+      clearInterval(progressTimer);
+      
+      // Pause voice synthesis
+      window.speechSynthesis.pause();
+      
+      // Pause physical videos
+      ['vajraVideoPlayer', 'longevityVideoPlayer', 'simFsVideo'].forEach(id => {
+        const v = document.getElementById(id);
+        if (v && !v.paused) v.pause();
+      });
+    }
+    
+    // Restart/Reset Show
+    function restartShow() {
+      pauseShow();
+      window.speechSynthesis.cancel();
+      elapsedSeconds = 0;
+      currentStep = 0;
+      timelineFill.style.width = `0%`;
+      currentTimeText.textContent = "00:00";
+      audioIndicator.style.display = 'none';
+      
+      // Reset markers
+      for (let i = 0; i < scriptTimeline.length; i++) {
+        const marker = document.getElementById(`marker-${i}`);
+        if (marker) marker.classList.remove('passed');
+      }
+      
+      triggerScene(0);
+    }
+    
+    // --- Event Listeners ---
+    btnPlayShow.addEventListener('click', () => {
+      if (isPlaying) {
+        pauseShow();
+      } else {
+        playShow();
+      }
+    });
+    
+    btnRestartShow.addEventListener('click', restartShow);
+    
+    btnVoiceToggle.addEventListener('click', () => {
+      voiceEnabled = !voiceEnabled;
+      if (voiceEnabled) {
+        btnVoiceToggle.classList.add('btn-active');
+        voiceStatus.textContent = "智能AI配音：开启";
+        // Speak current if playing
+        if (isPlaying) {
+          speakNarrative(scriptTimeline[currentStep].voice);
+        }
+      } else {
+        btnVoiceToggle.classList.remove('btn-active');
+        voiceStatus.textContent = "智能AI配音：关闭";
+        window.speechSynthesis.cancel();
+        audioIndicator.style.display = 'none';
+      }
+    });
+    
+    // Make timeline clickable
+    document.getElementById('timelineBg').addEventListener('click', (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const percent = clickX / rect.width;
+      const clickedSec = Math.floor(percent * TOTAL_SHOW_DURATION);
+      
+      elapsedSeconds = clickedSec;
+      timelineFill.style.width = `${percent * 100}%`;
+      currentTimeText.textContent = formatTime(elapsedSeconds);
+      
+      // Find matching step based on clicked time
+      let targetStep = 0;
+      for (let i = scriptTimeline.length - 1; i >= 0; i--) {
+        if (elapsedSeconds >= scriptTimeline[i].time) {
+          targetStep = i;
+          break;
+        }
+      }
+      
+      triggerScene(targetStep);
+      
+      if (isPlaying) {
+        // Keep playing
+      } else {
+        playShow();
+      }
+    });
+    
+    // Setup manual marker clicks
+    for (let i = 0; i < scriptTimeline.length; i++) {
+      const marker = document.getElementById(`marker-${i}`);
+      if (marker) {
+        marker.addEventListener('click', (e) => {
+          e.stopPropagation(); // Avoid timelineBg click handler
+          elapsedSeconds = scriptTimeline[i].time;
+          timelineFill.style.width = `${(elapsedSeconds / TOTAL_SHOW_DURATION) * 100}%`;
+          currentTimeText.textContent = formatTime(elapsedSeconds);
+          triggerScene(i);
+          if (!isPlaying) playShow();
+        });
+      }
+    }
+  </script>
+</body>
+</html>

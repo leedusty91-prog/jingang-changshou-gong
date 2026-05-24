@@ -1,4 +1,4 @@
-# 炁 • 金刚长寿功跟练助手 (Qigong Assistant)
+# 炁 • 金刚长寿功跟练助手
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![Platform: Android](https://img.shields.io/badge/Platform-Android-brightgreen.svg)](https://developer.android.com)

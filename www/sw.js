@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qigong-assistant-v1';
+const CACHE_NAME = 'jgcsg-assistant-v1';
 const ASSETS = [
   '/',
   '/index.html',

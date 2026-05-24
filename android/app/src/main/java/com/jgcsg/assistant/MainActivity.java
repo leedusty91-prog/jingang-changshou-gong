@@ -1,4 +1,4 @@
-package com.qigong.assistant;
+package com.jgcsg.assistant;
 
 import com.getcapacitor.BridgeActivity;
 

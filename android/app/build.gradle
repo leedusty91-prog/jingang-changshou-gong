@@ -1,10 +1,10 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace "com.qigong.assistant"
+    namespace "com.jgcsg.assistant"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.qigong.assistant"
+        applicationId "com.jgcsg.assistant"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
