@@ -1,0 +1,26 @@
+# Dependency directories
+node_modules/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Mobile build files and installers
+*.apk
+*.aar
+*.jar
+*.keystore
+
+# Large media files (exceeding GitHub's 100MB limit)
+*.mp4
+www/*.mp4
+android/app/src/main/assets/public/*.mp4
+
+# IDE files
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

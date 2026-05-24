@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>金刚长寿功</title>
+  
+  <!-- Meta tags for full mobile layout -->
+  <meta name="theme-color" content="#0e1111">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  
+  <!-- Noto Serif SC for classic calligraphy feel, Outfit for numbers -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Outfit:wght@600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Title header -->
+    <header class="app-header">
+      <h1>金刚长寿功跟练</h1>
+      <p class="subtitle">点击下方彩色大按钮直接播放</p>
+    </header>
+
+    <!-- Main video blocks -->
+    <main class="app-main">
+      
+      <!-- Vajra Card (Gold/Red theme) -->
+      <section class="exercise-card card-red">
+        <div class="card-title">
+          <h2>八部金刚功</h2>
+        </div>
+        
+        <div class="video-wrapper">
+          <video id="vajraVideo" src="八部金刚功_初学者五遍镜像版.mp4" controls playsinline preload="auto">
+            您的手机不支持视频播放。
+          </video>
+        </div>
+        
+        <button class="play-btn btn-red" id="btnPlayVajra" aria-label="播放/暂停金刚功">
+          <svg class="icon-svg play-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="icon-svg pause-icon hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+      </section>
+
+      <!-- Longevity Card (Blue theme) -->
+      <section class="exercise-card card-blue">
+        <div class="card-title">
+          <h2>八部长寿功</h2>
+        </div>
+        
+        <div class="video-wrapper">
+          <video id="longevityVideo" src="八部长寿功_跟练版.mp4" controls playsinline preload="auto">
+            您的手机不支持视频播放。
+          </video>
+        </div>
+        
+        <button class="play-btn btn-blue" id="btnPlayLongevity" aria-label="播放/暂停长寿功">
+          <svg class="icon-svg play-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="icon-svg pause-icon hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>张至顺道长亲传 • 强身健体 延年益寿</p>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
